@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="pulse" aria-hidden="true"></span>
+    <h1>TOKEN RADAR</h1>
+    <span class="tag">pre-token protocols, ranked by what a launch would be worth</span>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Snapshot summary"></section>
+
+<nav class="tabs" aria-label="Views">
+  <button data-tab="board" class="on" type="button">Board</button>
+  <button data-tab="live" type="button">Live tokens — the market's own values</button>
+  <button data-tab="model" type="button">How the value is computed</button>
+</nav>
+
+<section class="controls" id="controls">
+  <label>Search <input id="q" type="search" placeholder="protocol name or slug" autocomplete="off"></label>
+  <label>Category <select id="category"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label class="check"><input id="watchonly" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<div class="layout" id="layout">
+  <main id="board" aria-busy="true"></main>
+  <aside id="detail" hidden></aside>
+</div>
+
+<section class="panel" id="live" hidden></section>
+<section class="panel" id="model" hidden></section>
+
+<footer class="foot">
+  <p>Data: DefiLlama public protocols snapshot, frozen for this competition. “Records no token” is what
+  the snapshot says — it is not proof a protocol has none. An implied value is this radar's own claim
+  from the snapshot's figures; it does not predict whether or when a token is issued.</p>
+  <p>Model radar-2: implied = TVL × category multiple × growth × maturity. Category multiples are the
+  median market-cap-to-TVL of the live protocols in the same snapshot, per category.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
